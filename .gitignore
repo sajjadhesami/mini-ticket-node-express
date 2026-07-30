@@ -1,0 +1,5 @@
+node_modules/
+.reswob-requests/
+.vscode/
+*.db
+*.http
