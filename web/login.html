@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Ticket Management</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <p id="pTitle">
+            🎫 Mini-Ticket
+        </p>
+        <nav id="pBar">
+            <button id="btnHome">
+                Home
+            </button>
+            <button id="btnLoad">
+                Load Tickets
+            </button>
+            <button id="btnRegister">
+                Register
+            </button>
+            <button id="btnLogin" disabled="true">
+                Login
+            </button>
+            <button id="btnLogout">
+                Logout
+            </button>
+            <button id="btnAddTicket" class="primary">
+                New Ticket
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section class="card">
+            <h1>Login</h1>
+            <p class="field">
+                <label for="txtUsername">Username</label>
+                <input id="txtUsername" type="text" placeholder="Enter your username">
+            </p>
+            <p class="field">
+                <label for="txtPassword">Password</label>
+                <input id="txtPassword" type="password" placeholder="Enter your password">
+            </p>
+            <p class="field checkbox">
+                <label for="chkEmployee">Log in as employee</label>
+                <input id="chkEmployee" type="checkbox">
+            </p>
+            <button id="btnEnter" class="primary">
+                Enter
+            </button>
+            <p id="txtResult"></p>
+        </section>
+    </main>
+    <script src="common.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>

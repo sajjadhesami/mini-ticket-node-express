@@ -1,0 +1,340 @@
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.06);
+    --shadow-hover: 0 4px 8px rgba(15, 23, 42, 0.1), 0 8px 24px rgba(15, 23, 42, 0.1);
+    --danger: #dc2626;
+    --danger-dark: #b91c1c;
+    --danger-light: #fef2f2;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#pTitle {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+}
+
+#pBar {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ---------- Buttons ---------- */
+
+button,
+input[type="button"] {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+button:hover:not(:disabled),
+input[type="button"]:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+button:active:not(:disabled),
+input[type="button"]:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled,
+input[type="button"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary,
+input[type="button"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.primary:hover:not(:disabled),
+input[type="button"]:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+}
+
+.danger {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--card);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.danger:hover:not(:disabled) {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+    max-width: 860px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+.hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 48px 40px;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* ---------- Form card (login / register) ---------- */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.card h1 {
+    margin: 0 0 24px;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.field {
+    margin: 0 0 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="email"] {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    background: var(--card);
+}
+
+.field.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.field.checkbox label {
+    margin: 0;
+    order: 2;
+    cursor: pointer;
+}
+
+.field.checkbox input[type="checkbox"] {
+    order: 1;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.card #btnEnter {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+#txtResult {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    min-height: 1.2em;
+}
+
+/* ---------- Ticket list & ticket detail (JS-generated content) ---------- */
+
+#pTicketList {
+    display: block;
+    margin: 0;
+}
+
+/* new-thread input + button row */
+#pTicketList>input[type="text"] {
+    font: inherit;
+    width: calc(100% - 130px);
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    margin-bottom: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#pTicketList>input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+#pTicketList>input[type="button"] {
+    margin-left: 8px;
+    padding: 10px 16px;
+}
+
+/* ticket cards (and the thread container) */
+#pTicketList>p {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin: 0 0 14px;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+#pTicketList>p:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary);
+}
+
+/* ticket title */
+#pTicketList>p>label:nth-of-type(1) {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    cursor: inherit;
+}
+
+/* ticket status badge */
+#pTicketList>p>label:nth-of-type(2) {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+    cursor: inherit;
+}
+
+/* ticket description */
+#pTicketList>p>label:nth-of-type(3) {
+    display: block;
+    color: var(--muted);
+    font-size: 0.92rem;
+    cursor: inherit;
+}
+
+/* thread container (nested <p> messages) */
+#pTicketList>p:has(> p),
+#pTicketList>p:last-of-type:not([id]) {
+    cursor: default;
+}
+
+#pTicketList>p>p {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 0 10px;
+    cursor: default;
+}
+
+#pTicketList>p>p label {
+    color: var(--text);
+    font-size: 0.92rem;
+}
